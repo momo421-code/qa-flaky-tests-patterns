@@ -1,0 +1,51 @@
+name: Flaky Tests Patterns Demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  fixed-patterns:
+    runs-on: ubuntu-latest
+    name: Versions fiabilisées (doivent passer)
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Lancer les tests fiabilisés (after/)
+        uses: cypress-io/github-action@v6
+        with:
+          spec: cypress/e2e/after/**/*.cy.ts
+          browser: chrome
+
+  anti-patterns-demo:
+    runs-on: ubuntu-latest
+    name: Versions instables (échec attendu, informatif uniquement)
+    continue-on-error: true
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Lancer les tests non fiabilisés (before/) — échec attendu
+        uses: cypress-io/github-action@v6
+        with:
+          spec: cypress/e2e/before/**/*.cy.ts
+          browser: chrome

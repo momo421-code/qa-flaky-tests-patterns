@@ -1,0 +1,14 @@
+{
+  "name": "qa-flaky-tests-patterns",
+  "version": "1.0.0",
+  "description": "Démonstration de patterns anti-flaky : anti-patterns courants et leur correction (Cypress).",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test:before": "cypress run --spec \"cypress/e2e/before/**/*.cy.ts\"",
+    "test:after": "cypress run --spec \"cypress/e2e/after/**/*.cy.ts\""
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0",
+    "typescript": "^5.4.0"
+  }
+}
