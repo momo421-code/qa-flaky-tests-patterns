@@ -119,6 +119,10 @@ npx cypress run --spec "cypress/e2e/before/**/*.cy.ts"
 # Vérifier les versions fiabilisées
 npx cypress run --spec "cypress/e2e/after/**/*.cy.ts"
 ```
+## 📸 Preuve d'exécution réelle
+
+<img width="1860" height="541" alt="flakyTestSummary" src="https://github.com/user-attachments/assets/be7af534-f64f-4b0a-8e62-e092f135e32d" />
+<img width="1404" height="269" alt="flakyResults" src="https://github.com/user-attachments/assets/ed2ca494-4cdf-4c30-a668-2aa0cf8671e0" />
 
 ---
 
